@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prime Loop Digitizing — Professional Graphic Design, Patch Design, Embroidery Digitizing, Logo Vector Tracing & Website Design Development Services.">
+    <meta name="keywords" content="graphic design, patch design, embroidery digitizing, logo vector tracing, website design">
+    <meta name="author" content="Prime Loop Digitizing">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1b723f">
+    <title>Prime Loop Digitizing — Design & Development Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root{--green:#1b723f;--green-l:#33a542;--green-d:#82b385;--green-glow:rgba(62,160,83,0.25);--green-dim:rgba(62,160,83,0.08);--sf:#ffffff;--sf2:#f5f0ef;--bdr:rgba(0,0,0,0.06);--bdr-m:rgba(0,0,0,0.1);--w:#1a1a2e;--t2:#3d3d56;--t3:#7a7a8e;--green-accent:#2ecc71;--green-accent-dim:rgba(46,204,113,0.08);--red:#e74c3c;--grad-1:linear-gradient(135deg,#1b723f 0%,#33a542 50%,#82b385 100%);--grad-2:linear-gradient(135deg,#f5f0ef 0%,#e8f5e9 50%,#f1f8e9 100%);--grad-3:linear-gradient(135deg,#e0f2f1 0%,#f3e5f5 50%,#e8eaf6 100%);--grad-soft:linear-gradient(180deg,#fcfffc 0%,#f0f9f1 30%,#e8f5e9 60%,#f5f0ef 100%);--grad-btn:linear-gradient(135deg,#1b723f 0%,#33a542 100%);--grad-hero:linear-gradient(135deg,#fcfffc 0%,#f0f9f1 40%,#e8f5e9 70%,#f1f8e9 100%);--ease:cubic-bezier(.16,1,.3,1);--r:16px}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:85px}
+        body{background:var(--grad-soft);color:var(--w);font-family:'Inter',sans-serif;overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+        a{text-decoration:none;color:inherit}
+        ::selection{background:var(--green);color:#fff}
+        ::-webkit-scrollbar{width:6px}
+        ::-webkit-scrollbar-track{background:var(--sf2)}
+        ::-webkit-scrollbar-thumb{background:var(--green-d);border-radius:3px}
+        .container{max-width:1200px;margin:0 auto;padding:0 2rem}
+        .section-label{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:var(--green);margin-bottom:.8rem}
+        .section-label::before{content:'';width:22px;height:2px;background:var(--grad-1);border-radius:2px}
+        .section-title{font-size:clamp(2.2rem,4.5vw,3.2rem);font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:1rem}
+        .gradient-text{background:var(--grad-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .reveal{opacity:0;transform:translateY(35px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+        .reveal.vis{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-35px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+        .reveal-left.vis{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(35px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+        .reveal-right.vis{opacity:1;transform:translateX(0)}
+        .navbar{position:fixed;top:0;width:100%;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;z-index:1000;background:linear-gradient(135deg,rgb(8,51,25) 0%,rgb(13,73,31) 40%,rgb(20,90,45) 100%);box-shadow:0 4px 30px rgba(0,0,0,0.15);transition:all .4s}
+        .navbar.scrolled{background:linear-gradient(135deg,rgba(8,51,25,0.97) 0%,rgba(13,73,31,0.97) 100%);backdrop-filter:blur(25px);box-shadow:0 8px 40px rgba(0,0,0,0.2)}
+        .nav-logo{height:65px;display:flex;align-items:center;cursor:pointer}
+        .nav-logo img{height:100%;width:auto;object-fit:contain}
+        .nav-links{display:flex;gap:1.8rem;align-items:center}
+        .nav-link{font-size:.88rem;font-weight:600;color:rgba(255,255,255,0.7);position:relative;padding:.3rem 0;transition:color .3s;cursor:pointer}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:linear-gradient(90deg,rgba(255,255,255,0.8),rgba(130,179,133,0.8));border-radius:1px;transition:width .4s var(--ease)}
+        .nav-link:hover,.nav-link.active{color:#fff}
+        .nav-link:hover::after,.nav-link.active::after{width:100%}
+        .nav-cta{font-size:.82rem;font-weight:700;padding:.55rem 1.5rem;border-radius:100px;background:rgba(255,255,255,0.12);color:#fff;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:all .3s var(--ease);font-family:inherit}
+        .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(255,255,255,0.15);background:rgba(255,255,255,0.2)}
+        .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;z-index:1001}
+        .hamburger span{width:24px;height:2.5px;background:#fff;border-radius:2px;transition:all .3s}
+        .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+        .hamburger.active span:nth-child(2){opacity:0}
+        .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+        .mobile-menu{display:none;position:fixed;inset:0;background:linear-gradient(135deg,rgba(8,51,25,0.98),rgba(13,73,31,0.98));backdrop-filter:blur(25px);flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;z-index:999}
+        .mobile-menu.open{display:flex}
+        .mobile-menu .nav-link{font-size:1.2rem;color:rgba(255,255,255,0.85)}
+        .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--grad-hero)}
+        #heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+        .hero-glow{position:absolute;width:550px;height:550px;border-radius:50%;background:radial-gradient(circle,rgba(27,114,63,0.06),transparent 70%);top:15%;left:-5%;z-index:1;filter:blur(60px);animation:hGlow 16s ease infinite}
+        .hero-glow2{position:absolute;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(130,179,133,0.04),transparent 70%);bottom:10%;right:-5%;z-index:1;filter:blur(50px);animation:hGlow 22s ease infinite reverse}
+        @keyframes hGlow{0%,100%{transform:translate(0,0)}33%{transform:translate(30px,-20px)}66%{transform:translate(-20px,25px)}}
+        .hero-content{position:relative;z-index:2;max-width:750px}
+        .hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border:1px solid var(--bdr-m);border-radius:100px;font-size:.75rem;color:var(--t2);margin-bottom:2rem;background:var(--sf);box-shadow:0 4px 15px rgba(0,0,0,0.04)}
+        .hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green-accent);animation:bPulse 2s ease infinite}
+        @keyframes bPulse{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,0.4)}50%{box-shadow:0 0 0 8px transparent}}
+        .hero-title{font-size:clamp(2.8rem,6.5vw,5.2rem);font-weight:900;line-height:1.02;letter-spacing:-.035em;margin-bottom:1.3rem}
+        .hero-subtitle{font-size:1.1rem;color:var(--t2);margin-bottom:2.5rem;min-height:1.8em}
+        .typed{color:var(--green);font-weight:700}
+        .cursor-blink{display:inline-block;width:2px;height:1.1em;background:var(--green);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+        .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+        .btn-p{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.2rem;background:var(--grad-btn);color:#fff;border:none;border-radius:100px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .35s var(--ease);position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(27,114,63,0.25)}
+        .btn-p::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.2) 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s}
+        .btn-p:hover::before{transform:translateX(100%)}
+        .btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(27,114,63,0.35)}
+        .btn-p svg{width:16px;height:16px;transition:transform .3s}
+        .btn-p:hover svg{transform:translateX(4px)}
+        .btn-g{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.2rem;background:var(--sf);color:var(--t2);border:1px solid var(--bdr-m);border-radius:100px;font-family:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .3s;box-shadow:0 4px 15px rgba(0,0,0,0.04)}
+        .btn-g:hover{border-color:var(--green-d);color:var(--green);background:var(--green-dim);transform:translateY(-2px)}
+        .scroll-ind{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+        .scroll-ind span{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--t3);font-weight:500}
+        .scroll-mouse{width:22px;height:34px;border:2px solid var(--t3);border-radius:11px;position:relative}
+        .scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:2px;height:6px;background:var(--green);border-radius:2px;animation:sWheel 2s ease infinite}
+        @keyframes sWheel{0%{top:6px;opacity:1}100%{top:20px;opacity:0}}
+        .marquee{padding:1.3rem 0;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);overflow:hidden;background:var(--sf)}
+        .mq-track{display:flex;gap:3rem;animation:mqScroll 30s linear infinite;width:max-content}
+        @keyframes mqScroll{to{transform:translateX(-50%)}}
+        .mq-item{font-size:.85rem;font-weight:700;color:var(--t3);white-space:nowrap;display:flex;align-items:center;gap:3rem;text-transform:uppercase;letter-spacing:2.5px}
+        .mq-item::after{content:'★';color:var(--green-d);font-size:.55rem}
+        .services{padding:120px 0;position:relative}
+        .services::before{content:'';position:absolute;inset:0;background:var(--grad-2);z-index:-1;opacity:.5}
+        .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+        .svc-card{padding:3rem 2.5rem;background:linear-gradient(135deg,rgba(255,255,255,0.9) 0%,rgba(248,250,248,0.95) 100%);border:1px solid var(--bdr);border-radius:22px;transition:all .5s var(--ease);position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.03);min-height:350px;display:flex;flex-direction:column}
+        .svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-1);transform:scaleX(0);transition:transform .5s var(--ease)}
+        .svc-card:hover::before{transform:scaleX(1)}
+        .svc-card:hover{transform:translateY(-10px);border-color:rgba(27,114,63,0.15);box-shadow:0 25px 60px rgba(0,0,0,0.08)}
+        .svc-icon{width:60px;height:60px;border-radius:16px;background:var(--green-accent-dim);display:flex;align-items:center;justify-content:center;margin-bottom:1.6rem;font-size:1.6rem;transition:all .4s}
+        .svc-card:hover .svc-icon{background:var(--grad-1);transform:scale(1.1) rotate(-5deg);box-shadow:0 10px 30px var(--green-glow)}
+        .svc-card:hover .svc-icon span{filter:brightness(0) invert(1)}
+        .svc-card h3{font-size:1.25rem;font-weight:800;margin-bottom:.6rem;transition:color .3s}
+        .svc-card:hover h3{color:var(--green-l)}
+        .svc-card p{font-size:.9rem;color:var(--t3);line-height:1.8;margin-bottom:1.6rem;flex:1}
+        .svc-link{font-size:.85rem;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:.4rem;transition:gap .3s}
+        .svc-link:hover{gap:.8rem}
+        .svc-link svg{width:14px;height:14px}
+        .why-us{padding:120px 0;position:relative;overflow:hidden}
+        .why-us::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(232,245,233,0.4) 50%,transparent 100%);z-index:-1}
+        .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3rem}
+        .why-card{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);padding:2rem;text-align:center;transition:all .4s var(--ease);box-shadow:0 4px 20px rgba(0,0,0,0.03)}
+        .why-card:hover{transform:translateY(-8px);border-color:rgba(27,114,63,0.15);box-shadow:0 20px 50px rgba(0,0,0,0.06)}
+        .why-icon{width:60px;height:60px;border-radius:50%;background:var(--green-accent-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:1.6rem;transition:all .4s}
+        .why-card:hover .why-icon{background:var(--grad-1);transform:scale(1.1);box-shadow:0 10px 30px var(--green-glow)}
+        .why-card:hover .why-icon span{filter:brightness(0) invert(1)}
+        .why-card h4{font-size:1rem;font-weight:800;margin-bottom:.4rem}
+        .why-card p{font-size:.82rem;color:var(--t3);line-height:1.6}
+        .pricing{padding:120px 0;position:relative;overflow:hidden}
+        .pricing-bg{position:absolute;inset:0;background:linear-gradient(135deg,#f0f9f1 0%,#e8f5e9 20%,#f1f8e9 40%,#e0f2f1 60%,#ede7f6 80%,#f0f9f1 100%);z-index:0}
+        .pricing-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(27,114,63,0.05),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(80px);z-index:0}
+        .pricing-header{text-align:center;margin-bottom:4rem;position:relative;z-index:1}
+        .pricing-subtitle{font-size:1.05rem;color:var(--t2);max-width:620px;margin:.8rem auto 0;line-height:1.7}
+        .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:center;position:relative;z-index:1}
+        .pricing-card{background:var(--sf);border:1px solid var(--bdr);border-radius:24px;padding:2.5rem 1.8rem;transition:all .5s var(--ease);position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.04)}
+        .pricing-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-1);transform:scaleX(0);transition:transform .5s var(--ease)}
+        .pricing-card:hover::before{transform:scaleX(1)}
+        .pricing-card:hover{transform:translateY(-12px);box-shadow:0 30px 70px rgba(0,0,0,0.08)}
+        .pricing-card.featured{background:var(--grad-1);color:#fff;border-color:transparent;transform:scale(1.04);box-shadow:0 30px 70px rgba(27,114,63,0.3)}
+        .pricing-card.featured:hover{transform:scale(1.04) translateY(-12px);box-shadow:0 35px 80px rgba(27,114,63,0.35)}
+        .pricing-card.featured::before{background:rgba(255,255,255,0.15)}
+        .pricing-card.featured .pricing-price{color:#fff}
+        .pricing-card.featured .pricing-feature{color:rgba(255,255,255,0.9)}
+        .pricing-card.featured .pricing-feature svg{stroke:rgba(255,255,255,0.9)}
+        .pricing-card.featured .pricing-btn{background:#fff;color:var(--green);border-color:#fff;font-weight:800}
+        .pricing-card.featured .pricing-desc{color:rgba(255,255,255,0.75)}
+        .pricing-card.featured .pricing-price span{color:rgba(255,255,255,0.65)}
+        .pricing-card.featured .pricing-period{color:rgba(255,255,255,0.6)}
+        .pricing-badge{position:absolute;top:18px;right:18px;padding:.35rem .75rem;background:rgba(255,255,255,0.2);border-radius:100px;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#fff;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15)}
+        .pricing-name{font-size:1.1rem;font-weight:800;margin-bottom:.4rem}
+        .pricing-desc{font-size:.8rem;color:var(--t3);margin-bottom:1.3rem;line-height:1.55}
+        .pricing-price{font-size:2.6rem;font-weight:900;color:var(--w);line-height:1;margin-bottom:.2rem}
+        .pricing-price span{font-size:.85rem;font-weight:500;color:var(--t3)}
+        .pricing-period{font-size:.75rem;color:var(--t3);margin-bottom:1.8rem;font-weight:500}
+        .pricing-features{list-style:none;margin-bottom:1.8rem}
+        .pricing-feature{display:flex;align-items:center;gap:.6rem;padding:.35rem 0;font-size:.82rem;color:var(--t2)}
+        .pricing-feature svg{width:15px;height:15px;stroke:var(--green);fill:none;stroke-width:2.5;flex-shrink:0}
+        .pricing-btn{width:100%;padding:.85rem;background:var(--grad-btn);color:#fff;border:none;border-radius:14px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .35s var(--ease);position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(27,114,63,0.2)}
+        .pricing-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.2) 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s}
+        .pricing-btn:hover::before{transform:translateX(100%)}
+        .pricing-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(27,114,63,0.3)}
+        .portfolio-section{padding:100px 0;position:relative}
+        .portfolio-section:nth-child(even)::before{content:'';position:absolute;inset:0;background:var(--grad-2);z-index:-1;opacity:.3}
+        .portfolio-section:nth-child(odd)::before{content:'';position:absolute;inset:0;background:var(--grad-3);z-index:-1;opacity:.2}
+        .portfolio-header{text-align:center;margin-bottom:3rem}
+        .portfolio-header .section-label{justify-content:center;display:flex}
+        .portfolio-header .section-title{text-align:center}
+        .portfolio-header p{font-size:1rem;color:var(--t2);max-width:600px;margin:0 auto;line-height:1.8}
+        .slider-wrapper{position:relative;overflow:hidden;margin:0 -2rem;padding:0 2rem}
+        .slider-track{display:flex;gap:1.5rem;transition:transform .6s var(--ease);cursor:grab;user-select:none}
+        .slider-track:active{cursor:grabbing}
+        .slider-track.dragging{transition:none}
+        .slide-card{flex:0 0 320px;height:420px;border-radius:18px;overflow:hidden;position:relative;background:var(--sf);box-shadow:0 4px 20px rgba(0,0,0,0.06);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+        .slide-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.12)}
+        .slide-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+        .slide-card:hover img{transform:scale(1.05)}
+        .slide-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(0,0,0,0.85) 0%,rgba(0,0,0,0.4) 60%,transparent 100%);transform:translateY(20px);opacity:0;transition:all .4s var(--ease)}
+        .slide-card:hover .slide-info{transform:translateY(0);opacity:1}
+        .slide-tag{display:inline-block;padding:.25rem .6rem;border-radius:6px;font-size:.6rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--green-accent);color:#fff;margin-bottom:.4rem}
+        .slide-title{font-size:1rem;font-weight:800;color:#fff;margin-bottom:.2rem}
+        .slide-sub{font-size:.75rem;color:rgba(255,255,255,0.7)}
+        .slide-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .7rem;border-radius:8px;font-size:.65rem;font-weight:700;margin-top:.5rem}
+        .badge-preview{background:rgba(59,130,246,0.25);color:#93c5fd;border:1px solid rgba(59,130,246,0.4)}
+        .badge-live{background:rgba(46,204,113,0.25);color:#6ee7b7;border:1px solid rgba(46,204,113,0.4)}
+        .slider-nav{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:2.5rem}
+        .slider-btn{width:48px;height:48px;border-radius:50%;background:var(--sf);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s var(--ease);box-shadow:0 4px 15px rgba(0,0,0,0.04)}
+        .slider-btn:hover{background:var(--grad-btn);border-color:transparent;transform:scale(1.1);box-shadow:0 8px 25px rgba(27,114,63,0.25)}
+        .slider-btn:hover svg{stroke:#fff}
+        .slider-btn svg{width:18px;height:18px;stroke:var(--t3);fill:none;stroke-width:2.5;transition:stroke .3s}
+        .slider-btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important;background:var(--sf)!important;border-color:var(--bdr)!important}
+        .slider-btn:disabled:hover svg{stroke:var(--t3)!important}
+        .slider-dots{display:flex;gap:8px}
+        .slider-dot{width:10px;height:10px;border-radius:50%;background:var(--bdr-m);cursor:pointer;transition:all .3s}
+        .slider-dot.active{background:var(--grad-btn);transform:scale(1.2);box-shadow:0 2px 10px rgba(27,114,63,0.3)}
+        .slider-count{font-size:.8rem;font-weight:700;color:var(--t3);min-width:50px;text-align:center}
+        .lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:5000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .4s var(--ease);cursor:zoom-out;backdrop-filter:blur(10px)}
+        .lightbox.open{opacity:1;visibility:visible}
+        .lightbox img{max-width:90vw;max-height:90vh;border-radius:16px;box-shadow:0 20px 80px rgba(0,0,0,0.5);transform:scale(0.9);transition:transform .4s var(--ease)}
+        .lightbox.open img{transform:scale(1)}
+        .lightbox-close{position:absolute;top:1.5rem;right:1.5rem;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;font-size:1.3rem;color:#fff}
+        .lightbox-close:hover{background:rgba(255,255,255,0.2);transform:rotate(90deg)}
+        .testimonials{padding:120px 0;position:relative;overflow:hidden}
+        .testimonials::before{content:'';position:absolute;inset:0;background:var(--grad-2);z-index:-1;opacity:.4}
+        .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+        .test-card{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);padding:2rem;transition:all .4s var(--ease);box-shadow:0 4px 20px rgba(0,0,0,0.03);position:relative}
+        .test-card::before{content:'\201C';position:absolute;top:1rem;right:1.5rem;font-size:4rem;font-weight:900;color:var(--green-d);opacity:.3;line-height:1}
+        .test-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.06)}
+        .test-stars{display:flex;gap:3px;margin-bottom:1rem}
+        .test-star{color:#f59e0b;font-size:.9rem}
+        .test-text{font-size:.88rem;color:var(--t2);line-height:1.8;margin-bottom:1.3rem;font-style:italic}
+        .test-author{display:flex;align-items:center;gap:.8rem}
+        .test-avatar{width:42px;height:42px;border-radius:50%;background:var(--grad-1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.85rem}
+        .test-name{font-size:.85rem;font-weight:700}
+        .test-role{font-size:.72rem;color:var(--t3)}
+        .about{padding:120px 0;position:relative}
+        .about::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(232,245,233,0.3) 50%,transparent 100%);z-index:-1}
+        .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+        .at-text p{font-size:.95rem;color:var(--t2);margin-bottom:1.3rem;line-height:1.9}
+        .at-text p strong{color:var(--w);font-weight:700}
+        .at-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--bdr);border-radius:var(--r);overflow:hidden;margin-top:2.5rem}
+        .at-stat{background:var(--sf);padding:1.6rem;text-align:center}
+        .at-stat-n{font-size:2rem;font-weight:900;color:var(--green);line-height:1}
+        .at-stat-l{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-top:.3rem;font-weight:600}
+        .at-visual{position:relative;height:460px;display:flex;align-items:center;justify-content:center}
+        .at-card{width:300px;height:380px;border-radius:22px;border:1px solid var(--bdr);background:var(--sf);overflow:hidden;z-index:2;transition:transform .5s var(--ease),box-shadow .5s;box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+        .at-card:hover{transform:translateY(-10px);box-shadow:0 30px 70px rgba(0,0,0,0.1),0 0 50px var(--green-dim)}
+        .at-card img{width:100%;height:100%;object-fit:cover}
+        .at-float{position:absolute;padding:.8rem 1.1rem;background:var(--sf);border:1px solid var(--bdr);border-radius:13px;z-index:3;animation:floatB 6s ease infinite;box-shadow:0 8px 25px rgba(0,0,0,0.05)}
+        .at-f1{top:10%;right:0}.at-f2{bottom:15%;left:0;animation-delay:2s}
+        @keyframes floatB{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+        .at-fn{font-size:1.4rem;font-weight:900;color:var(--green)}
+        .at-fl{font-size:.65rem;color:var(--t3);letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
+        .at-ring{position:absolute;width:400px;height:400px;border-radius:50%;border:1px dashed var(--bdr);animation:ringSpin 40s linear infinite;z-index:1}
+        @keyframes ringSpin{to{transform:rotate(360deg)}}
+        .at-ring::before{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--grad-1);box-shadow:0 0 15px var(--green-glow)}
+        .order-section{padding:120px 0;position:relative;overflow:hidden}
+        .order-section::before{content:'';position:absolute;inset:0;background:var(--grad-2);z-index:-1;opacity:.4}
+        .order-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(27,114,63,0.05),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(80px);pointer-events:none}
+        .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;position:relative;z-index:1}
+        .order-info h3{font-size:1.4rem;font-weight:800;margin-bottom:1rem}
+        .order-info>p{font-size:.95rem;color:var(--t3);margin-bottom:2rem;line-height:1.8}
+        .cd{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.4rem}
+        .cd-icon{width:46px;height:46px;border-radius:13px;background:var(--green-accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+        .cd-icon svg{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:2}
+        .cd-text h5{font-size:.85rem;font-weight:700;margin-bottom:.1rem}
+        .cd-text p{font-size:.82rem;color:var(--t3)}
+        .order-form{background:var(--sf);border:1px solid var(--bdr);border-radius:22px;padding:2.8rem;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.05)}
+        .order-form::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-1);background-size:200% 100%;animation:formLine 3s ease infinite}
+        @keyframes formLine{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+        .fg{margin-bottom:1.1rem}
+        .fl{display:block;font-size:.78rem;font-weight:700;color:var(--t2);margin-bottom:.4rem;letter-spacing:.3px}
+        .fi,.fta,.fsel{width:100%;background:var(--sf2);border:1.5px solid var(--bdr);border-radius:12px;padding:.8rem 1.1rem;color:var(--w);font-family:inherit;font-size:.88rem;outline:none;transition:border-color .3s,box-shadow .3s}
+        .fi:focus,.fta:focus,.fsel:focus{border-color:var(--green);box-shadow:0 0 0 4px var(--green-dim)}
+        .fi::placeholder,.fta::placeholder{color:var(--t3)}
+        .fta{resize:vertical;min-height:110px}
+        .fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a7a8e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+        .fsel option{background:var(--sf);color:var(--w)}
+        .fr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .f-submit{width:100%;margin-top:.3rem;padding:.95rem;background:var(--grad-btn);color:#fff;border:none;border-radius:14px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .35s var(--ease);position:relative;overflow:hidden;box-shadow:0 4px 20px rgba(27,114,63,0.2)}
+        .f-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.2) 50%,transparent 60%);transform:translateX(-100%);transition:transform .6s}
+        .f-submit:hover::before{transform:translateX(100%)}
+        .f-submit:hover{transform:translateY(-2px);box-shadow:0 12px 35px rgba(27,114,63,0.3)}
+        .f-submit:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+        .f-ok{position:absolute;inset:0;background:var(--sf);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all .5s var(--ease);z-index:2;border-radius:22px}
+        .f-ok.show{opacity:1;visibility:visible}
+        .f-ok-icon{width:64px;height:64px;border-radius:50%;background:var(--grad-btn);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;animation:okPop .5s var(--ease);box-shadow:0 8px 30px rgba(27,114,63,0.3)}
+        @keyframes okPop{from{transform:scale(0)}to{transform:scale(1)}}
+        .f-ok-icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3}
+        .faq-section{padding:120px 0;position:relative}
+        .faq-section::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(232,245,233,0.3) 50%,transparent 100%);z-index:-1}
+        .faq-list{max-width:800px;margin:3rem auto 0}
+        .faq-item{background:var(--sf);border:1px solid var(--bdr);border-radius:var(--r);margin-bottom:.8rem;overflow:hidden;transition:all .3s}
+        .faq-item:hover{border-color:rgba(27,114,63,0.15)}
+        .faq-q{padding:1.3rem 1.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--w);transition:color .3s}
+        .faq-q:hover{color:var(--green-l)}
+        .faq-icon{width:28px;height:28px;border-radius:50%;background:var(--green-accent-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s}
+        .faq-item.open .faq-icon{background:var(--grad-1);transform:rotate(45deg)}
+        .faq-icon svg{width:14px;height:14px;stroke:var(--green);fill:none;stroke-width:2.5;transition:stroke .3s}
+        .faq-item.open .faq-icon svg{stroke:#fff}
+        .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+        .faq-a-inner{padding:0 1.5rem 1.3rem;font-size:.88rem;color:var(--t3);line-height:1.8}
+        footer{border-top:1px solid var(--bdr);padding:4rem 0 0;background:linear-gradient(180deg,var(--sf) 0%,var(--sf2) 100%)}
+        .ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem}
+        .ft-logo-img{width:200px;height:auto;object-fit:contain;margin-bottom:.7rem}
+        .ft-desc{font-size:.85rem;color:var(--t3);line-height:1.8;max-width:260px}
+        .ft-head{font-size:.7rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--t3);margin-bottom:1rem}
+        .ft-a{display:block;font-size:.85rem;color:var(--t3);padding:.25rem 0;transition:color .3s,transform .3s}
+        .ft-a:hover{color:var(--green);transform:translateX(4px)}
+        .ft-socials{display:flex;gap:.6rem;margin-top:1.2rem}
+        .ft-soc{width:38px;height:38px;border-radius:10px;border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;transition:all .35s var(--ease);background:var(--sf)}
+        .ft-soc svg{width:15px;height:15px;stroke:var(--t3);fill:none;stroke-width:2;transition:stroke .3s}
+        .ft-soc:hover{background:var(--grad-btn);border-color:transparent;transform:translateY(-4px);box-shadow:0 8px 25px rgba(27,114,63,0.25)}
+        .ft-soc:hover svg{stroke:#fff}
+        .ft-bot{border-top:1px solid var(--bdr);padding:1.5rem 0;display:flex;justify-content:space-between;align-items:center}
+        .ft-copy{font-size:.75rem;color:var(--t3);font-weight:500}
+        .ft-top{font-size:.75rem;color:var(--t3);letter-spacing:1px;transition:color .3s;font-weight:600}
+        .ft-top:hover{color:var(--green)}
+        .toast{position:fixed;bottom:2rem;right:2rem;padding:.85rem 1.6rem;border-radius:12px;font-size:.85rem;font-weight:700;transform:translateX(120%);transition:transform .4s var(--ease);z-index:3000;display:flex;align-items:center;gap:.5rem;box-shadow:0 8px 30px rgba(0,0,0,0.15)}
+        .toast.show{transform:translateX(0)}
+        .toast.success{background:var(--green-accent);color:#fff}
+        .toast.error{background:var(--red);color:#fff}
+        @media(max-width:1100px){.pricing-grid{grid-template-columns:repeat(2,1fr)}.pricing-card.featured{transform:none}.pricing-card.featured:hover{transform:translateY(-10px)}.why-grid{grid-template-columns:repeat(2,1fr)}.slide-card{flex:0 0 280px;height:370px}}
+        @media(max-width:1024px){.svc-grid{grid-template-columns:1fr 1fr}.test-grid{grid-template-columns:1fr 1fr}}
+        @media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}.svc-grid{grid-template-columns:1fr}.test-grid{grid-template-columns:1fr}.about-grid{grid-template-columns:1fr;gap:3rem}.at-visual{height:340px}.at-card{width:250px;height:310px}.order-grid{grid-template-columns:1fr;gap:2.5rem}.ft-grid{grid-template-columns:1fr 1fr;gap:2rem}.why-grid{grid-template-columns:1fr}.slide-card{flex:0 0 260px;height:340px}}
+        @media(max-width:600px){.pricing-grid{grid-template-columns:1fr;max-width:400px;margin:0 auto}.slide-card{flex:0 0 240px;height:300px}}
+        @media(max-width:500px){.container{padding:0 1.2rem}.navbar{padding:0 1.2rem}.fr{grid-template-columns:1fr}.at-stats{grid-template-columns:1fr}.ft-grid{grid-template-columns:1fr}.ft-bot{flex-direction:column;gap:.6rem;text-align:center}.hero-btns{flex-direction:column}.at-float{display:none}.slider-wrapper{margin:0 -1.2rem;padding:0 1.2rem}.slide-card{flex:0 0 220px;height:280px}}
+    </style>
+</head>
+<body>
+<nav class="navbar" id="navbar"><div class="nav-logo" onclick="scrollTo_('hero')"><img src="Prime Loop Digitizing Logo (1).png" alt="Prime Loop Digitizing"></div><button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button><div class="nav-links" id="navLinks"><a class="nav-link active" onclick="scrollTo_('hero')">Home</a><a class="nav-link" onclick="scrollTo_('services')">Services</a><a class="nav-link" onclick="scrollTo_('pricing')">Pricing</a><a class="nav-link" onclick="scrollTo_('portfolio-logo')">Portfolio</a><a class="nav-link" onclick="scrollTo_('about')">About</a><a class="nav-link" onclick="scrollTo_('faq')">FAQ</a><button class="nav-cta" onclick="scrollTo_('order')">Get Quote</button></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a class="nav-link" onclick="scrollTo_('hero');closeMobile()">Home</a><a class="nav-link" onclick="scrollTo_('services');closeMobile()">Services</a><a class="nav-link" onclick="scrollTo_('pricing');closeMobile()">Pricing</a><a class="nav-link" onclick="scrollTo_('portfolio-logo');closeMobile()">Portfolio</a><a class="nav-link" onclick="scrollTo_('about');closeMobile()">About</a><a class="nav-link" onclick="scrollTo_('faq');closeMobile()">FAQ</a><button class="nav-cta" onclick="scrollTo_('order');closeMobile()">Get Quote</button></div>
+
+<header class="hero" id="hero"><canvas id="heroCanvas"></canvas><div class="hero-glow"></div><div class="hero-glow2"></div><div class="container hero-content"><div class="hero-badge reveal"><span class="hero-badge-dot"></span>Trusted by 500+ brands worldwide</div><h1 class="hero-title reveal">We Bring Your<br><span class="gradient-text">Designs to Life</span><br>in Digital Form</h1><div class="hero-subtitle reveal">Expert in <span class="typed" id="typedEl"></span><span class="cursor-blink"></span></div><div class="hero-btns reveal"><button class="btn-p" onclick="scrollTo_('order')">Place an Order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button><button class="btn-g" onclick="scrollTo_('portfolio-logo')">View Portfolio</button></div></div><div class="scroll-ind"><span>Scroll</span><div class="scroll-mouse"></div></div></header>
+
+<div class="marquee"><div class="mq-track"><span class="mq-item">Graphic Design</span><span class="mq-item">Patch Design</span><span class="mq-item">Embroidery Digitizing</span><span class="mq-item">Logo Vector Tracing</span><span class="mq-item">Website Design & Development</span><span class="mq-item">Premium Quality</span><span class="mq-item">Graphic Design</span><span class="mq-item">Patch Design</span><span class="mq-item">Embroidery Digitizing</span><span class="mq-item">Logo Vector Tracing</span><span class="mq-item">Website Design & Development</span><span class="mq-item">Premium Quality</span></div></div>
+
+<section class="services" id="services"><div class="container"><div class="section-label reveal">What We Do</div><h2 class="section-title reveal">Services Built for <span class="gradient-text">Precision</span></h2><p class="reveal" style="font-size:1.05rem;color:var(--t2);max-width:650px;line-height:1.8;margin-bottom:1rem">From concept to production-ready files — we deliver pixel-perfect designs and stitch-perfect embroidery that elevate your brand identity.</p><div class="svc-grid"><div class="svc-card reveal"><div class="svc-icon"><span>✏️</span></div><h3>Graphic Design</h3><p>Eye-catching designs for branding, marketing materials, social media graphics, business cards, flyers, and print collateral.</p><a href="#" class="svc-link" onclick="event.preventDefault();scrollTo_('portfolio-graphic')">View Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="svc-card reveal"><div class="svc-icon"><span>🏅</span></div><h3>Patch Design</h3><p>Custom embroidered patch designs for uniforms, corporate merch, military units, sports teams, and fashion brands.</p><a href="#" class="svc-link" onclick="event.preventDefault();scrollTo_('portfolio-patch')">View Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="svc-card reveal"><div class="svc-icon"><span>🧵</span></div><h3>Embroidery Digitizing</h3><p>Transform any artwork into production-ready embroidery files. DST, PES, JEF, VP3 — optimized stitch density and underlay.</p><a href="#" class="svc-link" onclick="event.preventDefault();scrollTo_('portfolio-embroidery')">View Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="svc-card reveal"><div class="svc-icon"><span>🎯</span></div><h3>Logo Vector Tracing</h3><p>Convert any raster logo into crisp, scalable vector format (AI, EPS, SVG, PDF). Manual tracing ensures precision.</p><a href="#" class="svc-link" onclick="event.preventDefault();scrollTo_('portfolio-logo')">View Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div><div class="svc-card reveal" style="grid-column:span 2"><div class="svc-icon"><span>🌐</span></div><h3>Website Design & Development</h3><p>Responsive, SEO-optimized websites with modern UI/UX. Clean code, fast loading, mobile-first, conversion-focused.</p><a href="#" class="svc-link" onclick="event.preventDefault();scrollTo_('portfolio-web')">View Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div></div></div></section>
+
+<section class="why-us" id="why-us"><div class="container"><div class="section-label reveal" style="justify-content:center;display:flex">Why Choose Us</div><h2 class="section-title reveal" style="text-align:center">The <span class="gradient-text">Prime Loop</span> Difference</h2><div class="why-grid"><div class="why-card reveal"><div class="why-icon"><span>⚡</span></div><h4>Fast Turnaround</h4><p>Standard 24h delivery with 6h express option.</p></div><div class="why-card reveal"><div class="why-icon"><span>🎯</span></div><h4>Manual Quality</h4><p>No auto-trace, no shortcuts. Precision always.</p></div><div class="why-card reveal"><div class="why-icon"><span>🔄</span></div><h4>Free Revisions</h4><p>Until you're 100% satisfied.</p></div><div class="why-card reveal"><div class="why-icon"><span>💰</span></div><h4>Affordable Pricing</h4><p>Premium quality, no hidden fees.</p></div></div></div></section>
+
+<section class="pricing" id="pricing"><div class="pricing-bg"></div><div class="pricing-glow"></div><div class="container"><div class="pricing-header"><div class="section-label reveal" style="justify-content:center;display:flex">Pricing Plans</div><h2 class="section-title reveal" style="text-align:center">Simple, Transparent <span class="gradient-text">Pricing</span></h2><p class="pricing-subtitle reveal">Choose the plan that fits your project scope.</p></div><div class="pricing-grid"><div class="pricing-card reveal"><div class="pricing-name">Basic</div><div class="pricing-desc">Simple logos & single-color designs</div><div class="pricing-price">$29 <span>/ project</span></div><div class="pricing-period">No hidden fees</div><ul class="pricing-features"><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Single-color design</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Up to 5,000 stitches</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>1 revision included</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>24-hour delivery</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>DST file format</li></ul><button class="pricing-btn" onclick="scrollTo_('order')">Get Started</button></div><div class="pricing-card featured reveal"><div class="pricing-badge">Most Popular</div><div class="pricing-name">Standard</div><div class="pricing-desc">Complex logos & multi-color designs</div><div class="pricing-price">$59 <span>/ project</span></div><div class="pricing-period">No hidden fees</div><ul class="pricing-features"><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Up to 8 colors</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Up to 15,000 stitches</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>3 revisions included</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>12-hour delivery</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All file formats</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Production sheet included</li></ul><button class="pricing-btn" onclick="scrollTo_('order')">Get Started</button></div><div class="pricing-card reveal"><div class="pricing-name">Premium</div><div class="pricing-desc">Intricate designs & large-scale projects</div><div class="pricing-price">$99 <span>/ project</span></div><div class="pricing-period">No hidden fees</div><ul class="pricing-features"><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited colors</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited stitches</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Unlimited revisions</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>6-hour express delivery</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>All formats + source files</li><li class="pricing-feature"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li></ul><button class="pricing-btn" onclick="scrollTo_('order')">Get Started</button></div></div><p class="reveal" style="text-align:center;margin-top:2.5rem;font-size:.9rem;color:var(--t3)">Need a custom quote? <a href="#" onclick="event.preventDefault();scrollTo_('order')" style="color:var(--green);font-weight:700;text-decoration:underline">Contact us directly</a></p></div></section>
+
+<!-- Logo Vector Tracing Slider - YOUR IMAGES -->
+<section class="portfolio-section" id="portfolio-logo">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Logo Vector <span class="gradient-text">Tracing</span></h2>
+            <p class="reveal">Precise manual vector tracing converting raster logos into scalable, print-ready vector formats.</p>
+        </div>
+    </div>
+    <div class="slider-wrapper reveal">
+        <div class="slider-track" data-slider="logo">
+            <div class="slide-card" data-action="lightbox" data-src="template-01-01.jpg"><img src="template-01-01.jpg" alt="Template Design"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Template Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="vikings-01.jpg"><img src="vikings-01.jpg" alt="Vikings Logo"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Vikings Logo</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="COOKMEN - Copy.jpg"><img src="COOKMEN - Copy.jpg" alt="Cookmen Logo"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Cookmen Brand</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="LION-01.jpg"><img src="LION-01.jpg" alt="Lion Logo"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Lion Crest Logo</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="FLAG-01 - Copy.jpg"><img src="FLAG-01 - Copy.jpg" alt="Flag Design"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Flag Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="POLICE CAR-01.jpg"><img src="POLICE CAR-01.jpg" alt="Police Car"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Police Car Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="SPACE-01.jpg"><img src="SPACE-01.jpg" alt="Space Design"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Space Theme Logo</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="SKULL WREATH-01.jpg"><img src="SKULL WREATH-01.jpg" alt="Skull Wreath"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Skull Wreath Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="LION CLUB-01 - Copy.jpg"><img src="LION CLUB-01 - Copy.jpg" alt="Lion Club"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Lion Club Logo</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="LONG LAKE-01 - Copy.jpg"><img src="LONG LAKE-01 - Copy.jpg" alt="Long Lake"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Long Lake Brand</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+        </div>
+    </div>
+    <div class="slider-nav"><button class="slider-btn" onclick="slideMove('logo',-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="slider-count" id="count-logo">1 / 10</span><div class="slider-dots" id="dots-logo"></div><button class="slider-btn" onclick="slideMove('logo',1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- Embroidery Digitizing Slider -->
+<section class="portfolio-section" id="portfolio-embroidery">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Embroidery <span class="gradient-text">Digitizing</span></h2>
+            <p class="reveal">Production-ready embroidery files with optimized stitch density, underlay, and pull compensation.</p>
+        </div>
+    </div>
+    <div class="slider-wrapper reveal">
+        <div class="slider-track" data-slider="embroidery">
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=800&fit=crop" alt="Eagle Embroidery"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Classic Eagle Crest</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1596638787635-0a8a08fdc8b7?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1596638787635-0a8a08fdc8b7?w=600&h=800&fit=crop" alt="Corporate Embroidery"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Corporate Logo Stitch</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop" alt="Military Embroidery"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Military Insignia</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=800&fit=crop" alt="Floral Embroidery"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Floral Design</div><div class="slide-sub">Stitch Perfect</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=800&fit=crop" alt="Animal Embroidery"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Animal Portrait</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=800&fit=crop" alt="Auto Embroidery"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Automotive Badge</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=600&h=800&fit=crop" alt="Text Embroidery"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Text Typography</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&h=800&fit=crop" alt="Nature Embroidery"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Nature Scene</div><div class="slide-sub">Stitch Perfect</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&h=800&fit=crop" alt="Geometric Embroidery"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Geometric Pattern</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&h=800&fit=crop" alt="Sports Embroidery"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Sports Jersey Design</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+        </div>
+    </div>
+    <div class="slider-nav"><button class="slider-btn" onclick="slideMove('embroidery',-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="slider-count" id="count-embroidery">1 / 10</span><div class="slider-dots" id="dots-embroidery"></div><button class="slider-btn" onclick="slideMove('embroidery',1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- Patch Design Slider -->
+<section class="portfolio-section" id="portfolio-patch">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Patch <span class="gradient-text">Design</span></h2>
+            <p class="reveal">Custom embroidered patch designs for uniforms, corporate merch, military units, and fashion brands.</p>
+        </div>
+    </div>
+    <div class="slider-wrapper reveal">
+        <div class="slider-track" data-slider="patch">
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop" alt="Military Patch"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Military Unit Patch</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=800&fit=crop" alt="Sports Patch"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Sports Team Badge</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=800&fit=crop" alt="Eagle Patch"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Eagle Crest Patch</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1596638787635-0a8a08fdc8b7?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1596638787635-0a8a08fdc8b7?w=600&h=800&fit=crop" alt="Corporate Patch"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Corporate Identity Patch</div><div class="slide-sub">Stitch Perfect</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&h=800&fit=crop" alt="Floral Patch"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Floral Decorative Patch</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=800&fit=crop" alt="Animal Patch"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Wildlife Patch</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=800&fit=crop" alt="Auto Patch"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Automotive Patch</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1612423284934-2850a4ea6b0f?w=600&h=800&fit=crop" alt="Name Patch"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Custom Name Patch</div><div class="slide-sub">Stitch Perfect</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?w=600&h=800&fit=crop" alt="Morale Patch"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Morale Patch</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=600&h=800&fit=crop" alt="Fashion Patch"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Fashion Brand Patch</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+        </div>
+    </div>
+    <div class="slider-nav"><button class="slider-btn" onclick="slideMove('patch',-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="slider-count" id="count-patch">1 / 10</span><div class="slider-dots" id="dots-patch"></div><button class="slider-btn" onclick="slideMove('patch',1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- Graphic Design Slider -->
+<section class="portfolio-section" id="portfolio-graphic">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Graphic <span class="gradient-text">Design</span></h2>
+            <p class="reveal">Eye-catching designs for branding, marketing materials, social media, and print collateral.</p>
+        </div>
+    </div>
+    <div class="slider-wrapper reveal">
+        <div class="slider-track" data-slider="graphic">
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=600&h=800&fit=crop" alt="Brand Collateral"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Brand Marketing Collateral</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?w=600&h=800&fit=crop" alt="Business Card"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Business Card Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=600&h=800&fit=crop" alt="Menu Design"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Restaurant Menu Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?w=600&h=800&fit=crop" alt="Poster"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Event Poster Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&h=800&fit=crop" alt="Brochure"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Corporate Brochure</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=600&h=800&fit=crop" alt="Infographic"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Infographic Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=600&h=800&fit=crop" alt="Packaging"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Product Packaging</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=600&h=800&fit=crop" alt="Flyer"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Promotional Flyer</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&h=800&fit=crop" alt="Banner"><div class="slide-info"><span class="slide-tag">Customer Artwork</span><div class="slide-title">Web Banner Design</div><div class="slide-sub">Production Ready</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+            <div class="slide-card" data-action="lightbox" data-src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&h=800&fit=crop"><img src="https://images.unsplash.com/photo-1622434641406-a158123450f9?w=600&h=800&fit=crop" alt="Label"><div class="slide-info"><span class="slide-tag">Digitizing Proof</span><div class="slide-title">Product Label Design</div><div class="slide-sub">QualityCare Guaranteed</div><div class="slide-badge badge-preview">★ Click to Preview</div></div></div>
+        </div>
+    </div>
+    <div class="slider-nav"><button class="slider-btn" onclick="slideMove('graphic',-1)"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="slider-count" id="count-graphic">1 / 10</span><div class="slider-dots" id="dots-graphic"></div><button class="slider-btn" onclick="slideMove('graphic',1)"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- Website Design Slider (3 cards) -->
+<section class="portfolio-section" id="portfolio-web">
+    <div class="container">
+        <div class="portfolio-header">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Website Design & <span class="gradient-text">Development</span></h2>
+            <p class="reveal">Responsive, SEO-optimized websites with modern UI/UX. Click to visit live sites.</p>
+        </div>
+    </div>
+    <div class="slider-wrapper reveal">
+        <div class="slider-track" data-slider="web" style="justify-content:center">
+            <div class="slide-card" data-action="link" data-link="https://rayyanhamdani855-star.github.io/32Smiles.com/"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=800&fit=crop" alt="32Smiles"><div class="slide-info"><span class="slide-tag" style="background:var(--green-accent)">Live Website</span><div class="slide-title">32Smiles — Dental Care</div><div class="slide-sub">Responsive Web Design</div><div class="slide-badge badge-live">● LIVE — Visit Site</div></div></div>
+            <div class="slide-card" data-action="link" data-link="https://rayyanhamdani855-star.github.io/pizza-max-website-/"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&h=800&fit=crop" alt="Pizza Max"><div class="slide-info"><span class="slide-tag" style="background:var(--green-accent)">Live Website</span><div class="slide-title">Pizza Max — Food Delivery</div><div class="slide-sub">E-commerce Ready</div><div class="slide-badge badge-live">● LIVE — Visit Site</div></div></div>
+            <div class="slide-card" data-action="link" data-link="https://rayyanhamdani855-star.github.io/Ray-Watch-/"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&h=800&fit=crop" alt="Ray Watch"><div class="slide-info"><span class="slide-tag" style="background:var(--green-accent)">Live Website</span><div class="slide-title">Ray Watch — Luxury Timepieces</div><div class="slide-sub">Premium Design</div><div class="slide-badge badge-live">● LIVE — Visit Site</div></div></div>
+        </div>
+    </div>
+    <div class="slider-nav" style="visibility:hidden"><button class="slider-btn"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="slider-count" id="count-web">1 / 3</span><div class="slider-dots" id="dots-web"></div><button class="slider-btn"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<section class="testimonials" id="testimonials"><div class="container"><div class="section-label reveal" style="justify-content:center;display:flex">Client Reviews</div><h2 class="section-title reveal" style="text-align:center">What Our <span class="gradient-text">Clients Say</span></h2><div class="test-grid"><div class="test-card reveal"><div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div><p class="test-text">"Absolutely outstanding work on our embroidery files. Stitch quality was perfect on first try."</p><div class="test-author"><div class="test-avatar">MR</div><div><div class="test-name">Mike Rodriguez</div><div class="test-role">Apparel Brand Owner</div></div></div></div><div class="test-card reveal"><div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div><p class="test-text">"They turned our rough logo sketch into a clean vector in under 12 hours. Website loads incredibly fast."</p><div class="test-author"><div class="test-avatar">SK</div><div><div class="test-name">Sarah Kim</div><div class="test-role">Marketing Director</div></div></div></div><div class="test-card reveal"><div class="test-stars"><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span><span class="test-star">★</span></div><p class="test-text">"Using Prime Loop for all our patch designs for over 2 years. Consistent quality, always on time."</p><div class="test-author"><div class="test-avatar">JT</div><div><div class="test-name">James Thompson</div><div class="test-role">Uniform Supply Company</div></div></div></div></div></div></section>
+
+<section class="about" id="about"><div class="container"><div class="about-grid"><div class="at-text reveal-left"><div class="section-label">About Us</div><h2 class="section-title">Crafting Digital <span class="gradient-text">Excellence</span></h2><p><strong>Prime Loop Digitizing</strong> is a specialized design studio dedicated to transforming visual ideas into production-ready digital files.</p><p>Our team understands that <strong>every stitch matters, every pixel counts</strong>. We manually trace, manually digitize, and manually verify every project.</p><p>Since 2018, we've delivered <strong>over 8,000 projects</strong> for clients across 40+ countries.</p><div class="at-stats"><div class="at-stat"><div class="at-stat-n" data-count="8000">0</div><div class="at-stat-l">Projects Done</div></div><div class="at-stat"><div class="at-stat-n" data-count="500">0</div><div class="at-stat-l">Happy Clients</div></div><div class="at-stat"><div class="at-stat-n" data-count="40">0</div><div class="at-stat-l">Countries</div></div></div></div><div class="at-visual reveal-right"><div class="at-ring"></div><div class="at-card"><img src="Gemini_Generated_Image_3kfoji3kfoji3kfo.png" alt="Prime Loop Studio"></div><div class="at-float at-f1"><div class="at-fn">99.2%</div><div class="at-fl">Satisfaction Rate</div></div><div class="at-float at-f2"><div class="at-fn">24h</div><div class="at-fl">Avg. Turnaround</div></div></div></div></div></section>
+
+<section class="faq-section" id="faq"><div class="container"><div class="section-label reveal" style="justify-content:center;display:flex">Common Questions</div><h2 class="section-title reveal" style="text-align:center">Frequently Asked <span class="gradient-text">Questions</span></h2><div class="faq-list"><div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">What file formats do you deliver for embroidery? <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-a"><div class="faq-a-inner">DST, PES, JEF, VP3, EXP, HUS, and more. We include a production sheet with stitch count, color chart, and thread specs.</div></div></div><div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">How long does a typical project take? <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-a"><div class="faq-a-inner">Standard 24 hours. Express 6-hour available. Website projects take 1-4 weeks depending on complexity.</div></div></div><div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">Do you offer revisions? <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-a"><div class="faq-a-inner">Yes! Basic: 1 revision, Standard: 3 revisions, Premium: unlimited revisions.</div></div></div><div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">What do you need from me to start? <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-a"><div class="faq-a-inner">Your design reference (any image format), desired output format and dimensions, and any special requirements.</div></div></div><div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)">How much does website development cost? <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div></div><div class="faq-a"><div class="faq-a-inner">Landing pages from $199, business websites from $499, e-commerce from $999. Fill out the form for a custom quote.</div></div></div></div></div></section>
+
+<section class="order-section" id="order"><div class="container"><div class="order-glow"></div><div class="section-label reveal" style="justify-content:center;display:flex">Place an Order</div><h2 class="section-title reveal" style="text-align:center">Get Your Project <span class="gradient-text">Started</span></h2><div class="order-grid"><div class="order-info reveal-left"><h3>How It Works</h3><p>Fill out the form and submit. We'll send you a confirmed quote within 2 hours.</p><div class="cd"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="cd-text"><h5>Instant Confirmation</h5><p>Order receipt sent immediately</p></div></div><div class="cd"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="cd-text"><h5>Secure & Private</h5><p>Your files are confidential</p></div></div><div class="cd"><div class="cd-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="cd-text"><h5>Fast Delivery</h5><p>Standard 24h, Express 6h</p></div></div><div class="cd"><div class="cd-icon"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="cd-text"><h5>Satisfaction Guaranteed</h5><p>Free revisions until happy</p></div></div></div><div class="order-form reveal-right" id="orderFormWrap"><form id="orderForm" novalidate><input type="hidden" name="access_key" value="01d340f0-6fba-48ae-806d-d3b9fb33cc72"><input type="hidden" name="subject" value="New Order — Prime Loop Digitizing"><input type="hidden" name="from_name" value="Prime Loop Website"><input type="checkbox" name="botcheck" style="display:none"><div class="fr"><div class="fg"><label class="fl">Full Name *</label><input type="text" name="name" class="fi" placeholder="John Doe" required></div><div class="fg"><label class="fl">Email Address *</label><input type="email" name="email" class="fi" placeholder="john@example.com" required></div></div><div class="fr"><div class="fg"><label class="fl">Phone (Optional)</label><input type="tel" name="phone" class="fi" placeholder="+1 (555) 000-0000"></div><div class="fg"><label class="fl">Service Type *</label><select name="service" class="fsel" required><option value="" disabled selected>Select service</option><option>Graphic Design</option><option>Patch Design</option><option>Embroidery Digitizing</option><option>Logo Vector Tracing</option><option>Website Design & Development</option><option>Other</option></select></div></div><div class="fg"><label class="fl">Project Details *</label><textarea name="details" class="fta" placeholder="Describe your project..." required></textarea></div><div style="background:var(--green-accent-dim);border:1px dashed var(--green-d);border-radius:14px;padding:1.2rem 1.4rem;display:flex;align-items:center;gap:.8rem;margin-bottom:1.1rem"><span style="font-size:1.5rem">📎</span><div><div style="font-size:.85rem;font-weight:700;color:var(--w)">Reference File</div><div style="font-size:.8rem;color:var(--t3)">After submitting, email your file to <b style="color:var(--green)">hello@primeloopdigitizing.com</b></div></div></div><button type="submit" class="f-submit" id="submitBtn">Submit Order — Get Free Quote</button></form><div class="f-ok" id="orderOk"><div class="f-ok-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><h3 style="font-size:1.25rem;font-weight:800;margin-bottom:.2rem">Order Submitted Successfully!</h3><p style="color:var(--t3);font-size:.88rem">We'll email you a confirmed quote within 2 hours.</p></div></div></div></div></section>
+
+<footer><div class="container"><div class="ft-grid"><div class="reveal"><img src="Prime Loop Digitizing Logo (1).png" alt="Prime Loop Digitizing" class="ft-logo-img"><p class="ft-desc">Premium design studio specializing in graphic design, patch design, embroidery digitizing, logo vector tracing, and modern website development.</p><div class="ft-socials"><a href="https://facebook.com" target="_blank" rel="noopener" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://instagram.com" target="_blank" rel="noopener" class="ft-soc"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a><a href="https://wa.me/15551234567" target="_blank" rel="noopener" class="ft-soc"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a></div></div><div class="reveal"><div class="ft-head">Services</div><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('services')">Graphic Design</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('services')">Patch Design</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('services')">Embroidery Digitizing</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('services')">Logo Vector Tracing</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('services')">Website Design</a></div><div class="reveal"><div class="ft-head">Portfolio</div><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('portfolio-logo')">Logo Tracing</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('portfolio-embroidery')">Embroidery</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('portfolio-patch')">Patch Design</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('portfolio-graphic')">Graphic Design</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('portfolio-web')">Web Design</a></div><div class="reveal"><div class="ft-head">Contact</div><a href="mailto:hello@primeloopdigitizing.com" class="ft-a">hello@primeloopdigitizing.com</a><a href="https://wa.me/15551234567" target="_blank" rel="noopener" class="ft-a">WhatsApp Chat</a><a href="#" class="ft-a" onclick="event.preventDefault();scrollTo_('order')">Get a Free Quote</a></div></div><div class="ft-bot"><span class="ft-copy">&copy; 2025 Prime Loop Digitizing. All rights reserved.</span><a href="#" class="ft-top" onclick="event.preventDefault();scrollTo_('hero')">Back to Top ↑</a></div></div></footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><div class="lightbox-close" onclick="closeLightbox()">✕</div><img id="lightboxImg" src="" alt="Preview"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+function scrollTo_(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function closeMobile(){document.getElementById('hamburger').classList.remove('active');document.getElementById('mobileMenu').classList.remove('open')}
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox()});
+var navbar=document.getElementById('navbar');
+window.addEventListener('scroll',function(){navbar.classList.toggle('scrolled',scrollY>50);var secs=['hero','services','why-us','pricing','portfolio-logo','portfolio-embroidery','portfolio-patch','portfolio-graphic','portfolio-web','testimonials','about','faq','order'];var cur='';secs.forEach(function(id){var s=document.getElementById(id);if(s&&scrollY>=s.offsetTop-100)cur=id});document.querySelectorAll('.nav-link').forEach(function(l){l.classList.remove('active');if(l.getAttribute('onclick')&&l.getAttribute('onclick').indexOf(cur)>-1)l.classList.add('active')})});
+document.getElementById('hamburger').addEventListener('click',function(){document.getElementById('hamburger').classList.toggle('active');document.getElementById('mobileMenu').classList.toggle('open')});
+var typedEl=document.getElementById('typedEl');var phrases=['Graphic Design','Patch Design','Embroidery Digitizing','Logo Vector Tracing','Website Design & Development'];var pi=0,ci=0,del=false,spd=80;
+function typeLoop(){var ph=phrases[pi];if(del){typedEl.textContent=ph.substring(0,ci-1);ci--;spd=40}else{typedEl.textContent=ph.substring(0,ci+1);ci++;spd=80}if(!del&&ci===ph.length){del=true;spd=2000}else if(del&&ci===0){del=false;pi=(pi+1)%phrases.length;spd=400}setTimeout(typeLoop,spd)}
+setTimeout(typeLoop,1500);
+var cvs=document.getElementById('heroCanvas'),ctx=cvs.getContext('2d');var pts=[];var PC=innerWidth<768?35:65,CD=120;
+function rszC(){cvs.width=innerWidth;cvs.height=innerHeight}
+addEventListener('resize',rszC);rszC();
+var ms={x:null,y:null};
+addEventListener('mousemove',function(e){ms.x=e.clientX;ms.y=e.clientY});
+addEventListener('mouseleave',function(){ms.x=null;ms.y=null});
+function Pt(){this.x=Math.random()*cvs.width;this.y=Math.random()*cvs.height;this.vx=(Math.random()-.5)*.5;this.vy=(Math.random()-.5)*.5;this.sz=Math.random()*1.6+.4;this.yl=Math.random()>.87;this.p=Math.random()*6.28}
+Pt.prototype.update=function(){this.x+=this.vx;this.y+=this.vy;this.p+=.03;if(this.x<0||this.x>cvs.width)this.vx*=-1;if(this.y<0||this.y>cvs.height)this.vy*=-1;if(ms.x!==null){var dx=this.x-ms.x,dy=this.y-ms.y,d=Math.sqrt(dx*dx+dy*dy);if(d<170){var f=(170-d)/170;this.x+=dx/d*f*2.5;this.y+=dy/d*f*2.5}}};
+Pt.prototype.draw=function(){var s=this.sz*(.8+Math.sin(this.p)*.2);ctx.beginPath();ctx.arc(this.x,this.y,s,0,6.28);ctx.fillStyle=this.yl?'rgba(27,114,63,0.5)':'rgba(27,114,63,0.12)';ctx.fill()};
+for(var i=0;i<PC;i++)pts.push(new Pt());
+function animC(){ctx.clearRect(0,0,cvs.width,cvs.height);for(var i=0;i<pts.length;i++){pts[i].update();pts[i].draw();for(var j=i+1;j<pts.length;j++){var dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<CD){var a=(1-d/CD)*.1;var yl=pts[i].yl||pts[j].yl;ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);ctx.strokeStyle=yl?'rgba(27,114,63,'+a*2.5+')':'rgba(27,114,63,'+a+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(animC)}
+animC();
+addEventListener('mousemove',function(e){var x=(e.clientX/innerWidth-.5)*2,y=(e.clientY/innerHeight-.5)*2;var g1=document.querySelector('.hero-glow'),g2=document.querySelector('.hero-glow2');if(g1)g1.style.transform='translate('+x*25+'px,'+y*20+'px)';if(g2)g2.style.transform='translate('+x*-20+'px,'+y*-25+'px)'});
+var rObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');rObs.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){rObs.observe(el)});
+var cObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var el=e.target,t=+el.dataset.count;var c=0;var inc=t/50;var timer=setInterval(function(){c+=inc;if(c>=t){c=t;clearInterval(timer)}el.textContent=Math.floor(c).toLocaleString()+'+'},30);cObs.unobserve(el)}})},{threshold:.5});
+document.querySelectorAll('.at-stat-n').forEach(function(el){cObs.observe(el)});
+var sliders={};
+function initSlider(name){var track=document.querySelector('[data-slider="'+name+'"]');if(!track)return;var cards=track.querySelectorAll('.slide-card');var total=cards.length;var cardW=cards[0].offsetWidth+24;var maxSlide=Math.max(0,Math.ceil((total*cardW-track.parentElement.offsetWidth)/cardW));sliders[name]={track:track,total:total,maxSlide:maxSlide,cardW:cardW,current:0};updateSlider(name);var dotsEl=document.getElementById('dots-'+name);if(dotsEl){dotsEl.innerHTML='';var dotCount=Math.min(maxSlide+1,7);for(var i=0;i<dotCount;i++){var dot=document.createElement('div');dot.className='slider-dot'+(i===0?' active':'');dot.onclick=function(){sliders[name].current=this.dataset.i*1;updateSlider(name)};dot.dataset.i=i;dotsEl.appendChild(dot)}}}
+function slideMove(name,dir){if(!sliders[name])return;var s=sliders[name];s.current=Math.max(0,Math.min(s.maxSlide,s.current+dir));updateSlider(name)}
+function updateSlider(name){var s=sliders[name];if(!s)return;s.track.style.transform='translateX(-'+s.current*s.cardW+'px)';var countEl=document.getElementById('count-'+name);if(countEl)countEl.textContent=(s.current+1)+' / '+s.total;var dotsEl=document.getElementById('dots-'+name);if(dotsEl){var dots=dotsEl.querySelectorAll('.slider-dot');dots.forEach(function(d,i){d.classList.toggle('active',i===Math.min(s.current,dots.length-1))})}}
+document.querySelectorAll('.slider-track').forEach(function(track){var name=track.dataset.slider;var isDrag=false,startX,scrollL;track.addEventListener('mousedown',function(e){isDrag=true;startX=e.pageX-track.offsetLeft;scrollL=sliders[name]?sliders[name].current*sliders[name].cardW:0;track.classList.add('dragging')});track.addEventListener('mousemove',function(e){if(!isDrag)return;e.preventDefault();var x=e.pageX-track.offsetLeft;var walk=(startX-x);if(sliders[name])track.style.transform='translateX(-'+(scrollL+walk)+'px)'});track.addEventListener('mouseup',function(e){if(!isDrag)return;isDrag=false;track.classList.remove('dragging');var x=e.pageX-track.offsetLeft;var walk=(startX-x);if(sliders[name]){var diff=Math.round(walk/sliders[name].cardW);sliders[name].current=Math.max(0,Math.min(sliders[name].maxSlide,sliders[name].current+diff));updateSlider(name)}});track.addEventListener('mouseleave',function(){if(isDrag){isDrag=false;track.classList.remove('dragging');if(sliders[name])updateSlider(name)}});track.addEventListener('touchstart',function(e){isDrag=true;startX=e.touches[0].pageX-track.offsetLeft;scrollL=sliders[name]?sliders[name].current*sliders[name].cardW:0;track.classList.add('dragging')},{passive:true});track.addEventListener('touchmove',function(e){if(!isDrag)return;var x=e.touches[0].pageX-track.offsetLeft;var walk=(startX-x);if(sliders[name])track.style.transform='translateX(-'+(scrollL+walk)+'px)'},{passive:true});track.addEventListener('touchend',function(e){if(!isDrag)return;isDrag=false;track.classList.remove('dragging');var x=e.changedTouches[0].pageX-track.offsetLeft;var walk=(startX-x);if(sliders[name]){var diff=Math.round(walk/sliders[name].cardW);sliders[name].current=Math.max(0,Math.min(sliders[name].maxSlide,sliders[name].current+diff));updateSlider(name)}})});
+document.querySelectorAll('.slide-card').forEach(function(card){card.addEventListener('click',function(){var action=card.dataset.action;if(action==='lightbox'){openLightbox(card.dataset.src)}else if(action==='link'){window.open(card.dataset.link,'_blank')}})});
+window.addEventListener('load',function(){['logo','embroidery','patch','graphic','web'].forEach(initSlider)});
+window.addEventListener('resize',function(){['logo','embroidery','patch','graphic','web'].forEach(initSlider)});
+function toggleFaq(el){var item=el.parentElement;var content=item.querySelector('.faq-a');var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(function(fi){fi.classList.remove('open');fi.querySelector('.faq-a').style.maxHeight='0'});if(!isOpen){item.classList.add('open');content.style.maxHeight=content.scrollHeight+'px'}}
+document.getElementById('orderForm').addEventListener('submit',function(e){e.preventDefault();var name=this.querySelector('[name="name"]').value.trim();var email=this.querySelector('[name="email"]').value.trim();var service=this.querySelector('[name="service"]').value;var details=this.querySelector('[name="details"]').value.trim();if(!name||!email||!service||!details){showToast('Please fill all required fields.','error');return}var emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;if(!emailRegex.test(email)){showToast('Please enter a valid email address.','error');return}var btn=document.getElementById('submitBtn');btn.textContent='Submitting...';btn.disabled=true;var formData=new FormData(this);fetch('https://api.web3forms.com/submit',{method:'POST',body:formData}).then(function(res){return res.json()}).then(function(data){if(data.success){document.getElementById('orderOk').classList.add('show');showToast('Order submitted! Check your email.','success');setTimeout(function(){document.getElementById('orderForm').reset();document.getElementById('orderOk').classList.remove('show')},5000)}else{showToast('Something went wrong.','error')}}).catch(function(){showToast('Network error.','error')}).finally(function(){btn.textContent='Submit Order — Get Free Quote';btn.disabled=false})});
+function showToast(msg,type){var t=document.getElementById('toast');t.className=type||'success';t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},4000)}
+</script>
+</body>
+</html>
